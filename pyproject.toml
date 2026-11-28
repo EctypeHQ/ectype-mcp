@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ectype-mcp"
+dynamic = ["version"]
+description = "An MCP server for Ectype: realistic, checkable synthetic tables for AI agents, made locally."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "ZeroPoint Holdings LLC" }]
+keywords = ["mcp", "model context protocol", "synthetic data", "tabular", "agents", "ectype"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Typing :: Typed",
+]
+dependencies = [
+  "ectype-data>=0.1.0,<0.3",
+  "mcp>=2.3,<3",
+  "anyio>=4",
+  "polars>=1.0",
+  "pydantic>=2.6",
+]
+
+[project.scripts]
+ectype-mcp = "ectype_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/EctypeHQ/ectype-mcp"
+Repository = "https://github.com/EctypeHQ/ectype-mcp"
+Issues = "https://github.com/EctypeHQ/ectype-mcp/issues"
+Changelog = "https://github.com/EctypeHQ/ectype-mcp/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "anyio>=4"]
+
+[tool.hatch.version]
+path = "src/ectype_mcp/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["RELEASE.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ectype_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S102", "S301", "S307", "S506"]
+ignore = ["E501", "B905"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/ectype_mcp"]
