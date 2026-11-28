@@ -193,7 +193,10 @@ class Sandbox:
     def resolve(self, raw: str, *, what: str) -> Path:
         """Resolve ``raw`` to an absolute path strictly inside one of the roots, or raise."""
         self._check_text(raw, what)
-        candidate = Path(raw)
+        # A backslash separates folders on every system, as in the text checks above. Without
+        # this, POSIX would take '..\\x.csv' as a file name and 'sub\\out.csv' would create a
+        # file with a backslash in its name; with it, both mean the same on every system.
+        candidate = Path(raw if _IS_WINDOWS else raw.replace("\\", "/"))
         if not candidate.is_absolute():
             if candidate.drive or candidate.root:
                 # e.g. '\\x' on Windows: rooted on the current drive, not relative.
