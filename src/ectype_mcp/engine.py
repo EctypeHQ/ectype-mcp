@@ -53,7 +53,7 @@ __all__ = [
 
 ENGINE_VERSION: str = ectype.__version__
 FORMAT_VERSION: str = ectype.FORMAT_VERSION
-SUPPORTED_ENGINE: str = ">=0.1.0,<0.3"
+SUPPORTED_ENGINE: str = ">=0.1.0,<0.4"
 
 Fingerprint = ectype.Fingerprint
 ValidationReport = ectype.ValidationReport
@@ -64,12 +64,12 @@ _MESSAGE_LIMIT = 1500
 
 
 def is_supported_engine(version: str = ENGINE_VERSION) -> bool:
-    """True when ``version`` lies in :data:`SUPPORTED_ENGINE` (``>=0.1.0,<0.3``)."""
+    """True when ``version`` lies in :data:`SUPPORTED_ENGINE` (``>=0.1.0,<0.4``)."""
     m = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
     if m is None:
         return False
     parts = tuple(int(x) for x in m.groups())
-    return (0, 1, 0) <= parts < (0, 3, 0)
+    return (0, 1, 0) <= parts < (0, 4, 0)
 
 
 def engine_supported() -> bool:

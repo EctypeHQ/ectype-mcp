@@ -24,7 +24,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
-  "ectype-data>=0.1.0,<0.3",
+  "ectype-data>=0.1.0,<0.4",
   "mcp>=2.3,<3",
   "anyio>=4",
   "polars>=1.0",

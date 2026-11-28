@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## 0.1.1 (2026-11-28)
+
+### Changed
+
+- Works with version 0.3 of the engine: the accepted range is now `ectype-data>=0.1.0,<0.4`
+  (tested with 0.1.1, 0.2.0 and 0.3.0). The tools, their inputs and their results are
+  unchanged. Engine 0.3 adds a data quality analysis of the table it fits; the engine shows it
+  to whoever holds the data (`ectype quality DATA`) and stores it in a fingerprint only under
+  the `research` policy, which the tools do not offer. The tools do not return it yet.
+
 ## 0.1.0 (2026-11-28)
 
 First release.

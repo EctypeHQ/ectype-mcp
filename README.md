@@ -38,7 +38,7 @@ Into any Python 3.11 to 3.13 environment:
 
 ```bash
 pip install ectype-mcp
-ectype-mcp --version            # ectype-mcp 0.1.0
+ectype-mcp --version            # ectype-mcp 0.1.1
 ectype-mcp --help
 ```
 
@@ -49,7 +49,7 @@ From a checkout, with [uv](https://docs.astral.sh/uv/):
 ```bash
 cd ectype-mcp
 uv sync
-uv run ectype-mcp --version     # ectype-mcp 0.1.0
+uv run ectype-mcp --version     # ectype-mcp 0.1.1
 ```
 
 ## Add it to an MCP client
@@ -481,7 +481,7 @@ a vulnerability.
 | --- | --- |
 | MCP specification | 2026-07-28, and older revisions back to 2024-11-05 through the SDK's version negotiation |
 | MCP Python SDK | `mcp>=2.3,<3` (built against 2.3.0) |
-| Engine | `ectype-data>=0.1.0,<0.3` (tested with 0.1.1 and 0.2.0, fingerprint formats 0.4.0 and 0.5.0) |
+| Engine | `ectype-data>=0.1.0,<0.4` (tested with 0.1.1, 0.2.0 and 0.3.0, fingerprint formats 0.4.0 and 0.5.0) |
 | Python | 3.11 to 3.13 (the suite runs on 3.11.9, 3.12.2 and 3.13.2) |
 
 ## What it cannot do yet
