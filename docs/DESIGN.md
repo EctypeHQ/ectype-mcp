@@ -17,7 +17,7 @@ gives the same file for the same seed. Everything runs locally on the Ectype eng
 | --- | --- | --- |
 | MCP specification | 2026-07-28 (current), and every earlier revision back to 2024-11-05 | The SDK negotiates: `server/discover` for 2026-07-28 clients, the `initialize` handshake for older ones. Both are tested over stdio. |
 | MCP Python SDK | `mcp>=2.3,<3` (built against 2.3.0, 2026-10-02) | Current stable line; implements 2026-07-28; `MCPServer` (formerly FastMCP) gives tool schemas from type hints, structured output, `ToolError`, and hides unexpected exception text from clients. 2.2.0 fixed CVE-2026-59951 (HTTP sessions; not used here). Upper bound because 3.x may break the decorator API. |
-| Engine | `ectype-data>=0.1.0,<0.4` (tested with 0.1.1, 0.2.0 and 0.3.0, formats 0.4.0 and 0.5.0) | The contract test is the gate for widening the range. |
+| Engine | `ectype-data>=0.1.0,<0.4` (tested with 0.1.1, 0.2.0, 0.3.0 and 0.3.2, formats 0.4.0 and 0.5.0) | The contract test is the gate for widening the range. |
 | Python | 3.11 to 3.13 | Same as the engine. The suite runs on 3.11.9, 3.12.2 and 3.13.2. |
 
 ## Tools
