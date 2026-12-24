@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/).
 
+## 0.1.2 (2026-12-24)
+
+### Changed
+
+- Works with version 0.4 of the engine: the accepted range is now `ectype-data>=0.1.0,<0.5`.
+  The tools and their inputs are unchanged. Engine 0.4 no longer stores two exact values per
+  numeric column that 0.3.2 and 0.3.3 wrote into a fingerprint: profile a table again to get a
+  fingerprint without them.
+
 ## 0.1.1 (2026-11-28)
 
 ### Changed

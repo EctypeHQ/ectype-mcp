@@ -138,8 +138,8 @@ def test_versions_and_aliases() -> None:
     assert engine.is_supported_engine(), (engine.ENGINE_VERSION, engine.SUPPORTED_ENGINE)
     assert engine.engine_supported()
     assert engine.is_supported_engine("0.1.1") and engine.is_supported_engine("0.2.0")
-    assert engine.is_supported_engine("0.3.0")
-    assert not engine.is_supported_engine("0.4.0")
+    assert engine.is_supported_engine("0.3.0") and engine.is_supported_engine("0.4.0")
+    assert not engine.is_supported_engine("0.5.0")
     assert not engine.is_supported_engine("0.0.9")
     assert not engine.is_supported_engine("garbage")
     assert engine.Fingerprint is ectype.Fingerprint
